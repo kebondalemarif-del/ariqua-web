@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARIQUA (@ariqua) — Penulis Cerita Romantis, Edukasi Digital & Kreator Visual</title>
+  <meta name="description" content="Ruang karya digital resmi Ariqua (@ariqua) — koleksi e-book cerita fiksi romantis, panduan edukasi digital, serta aset desain grafis dan template komik." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070b19;
+      --bg-card: rgba(14, 21, 44, 0.84);
+      --bg-card-hover: rgba(20, 30, 62, 0.94);
+      --gold: #f5b942;
+      --gold-soft: #fbd37c;
+      --ember: #e11d48;
+      --ember-hover: #be123c;
+      --aqua: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(245, 185, 66, 0.28);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 82% 22%, rgba(245, 185, 66, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(225, 29, 72, 0.08) 0%, transparent 48%),
+        linear-gradient(180deg, #060916 0%, #0b1228 50%, #070b19 100%);
+      min-height: 100vh;
+    }
+
+    /* Starfield subtle dots */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 90px 140px, rgba(245,185,66,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 180px 70px, rgba(56,189,248,0.45), transparent),
+        radial-gradient(1px 1px at 260px 210px, rgba(255,255,255,0.35), transparent);
+      background-size: 300px 260px;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 25, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, #19264d, #090e21);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--gold);
+      box-shadow: 0 0 16px rgba(245, 185, 66, 0.25);
+    }
+
+    .brand-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--aqua);
+      font-weight: 500;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    nav.desktop-nav a:hover {
+      color: var(--gold-soft);
+    }
+
+    .menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 8px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px 22px;
+      background: rgba(9, 14, 33, 0.97);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    @media (max-width: 768px) {
+      nav.desktop-nav { display: none; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 56px 0 44px;
+    }
+
+    .hero-emblem {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 25%, #1c2c59, #080d1e 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px rgba(245, 185, 66, 0.25), inset 0 0 20px rgba(56, 189, 248, 0.14);
+    }
+
+    .hero-emblem .letter {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-emblem .sub {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-soft);
+      margin-top: 4px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-shadow: 0 4px 24px rgba(245, 185, 66, 0.24);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      color: var(--gold-soft);
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--ember), #be123c);
+      color: #fff;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.36);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.48);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
+      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 185, 66, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 15px;
+      border-radius: 999px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    /* Section Generic */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--aqua);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Philosophy Grid */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .philo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .philo-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-3px);
+    }
+
+    .philo-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .philo-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+    }
+
+    .philo-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Catalog Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #090d16;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .catalog-count {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      background: var(--bg-card-hover);
+    }
+
+    .product-card.featured {
+      border-color: rgba(245, 185, 66, 0.45);
+      box-shadow: 0 10px 30px rgba(245, 185, 66, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cat-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .cat-fiksi {
+      background: rgba(225, 29, 72, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+    }
+
+    .cat-edukasi {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .cat-desain {
+      background: rgba(245, 185, 66, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(245, 185, 66, 0.38);
+    }
+
+    .format-badge {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-list li {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.72rem;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-box .label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .price-box .price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .price-box .price.soon {
+      font-size: 0.92rem;
+      color: var(--aqua);
+    }
+
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--ember), #be123c);
+      color: #fff;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-card:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-card.outline {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    /* Interactive Mini Reader & Quote Box */
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .panel-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .reader-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mini-btn.active, .mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
+    .reader-screen {
+      border-radius: 14px;
+      padding: 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      background: #0a1024;
+      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.25s ease;
+    }
+
+    .reader-screen.sepia {
+      background: #f5ebd6;
+      color: #2c2115;
+      border-color: #d6c39c;
+    }
+
+    .quote-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.24rem;
+      color: var(--gold-soft);
+      background: rgba(7, 11, 25, 0.65);
+      border-left: 3px solid var(--gold);
+      padding: 16px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 14px;
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+    }
+
+    .quote-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ZIP & License Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .guide-card h3 {
+      font-size: 1.02rem;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .guide-card ol, .guide-card ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Contact & Footer */
+    .contact-banner {
+      background: linear-gradient(135deg, rgba(20, 30, 62, 0.92), rgba(12, 18, 38, 0.96));
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+    }
+
+    .contact-banner h2 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-banner p {
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      max-width: 580px;
+      margin: 0 auto 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 48px;
+      padding: 28px 0 38px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    footer .sig {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">A</div>
+        <div class="brand-text">
+          <h1>ARIQUA</h1>
+          <span>@ariqua</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#filosofi">Filosofi</a>
+        <a href="#katalog">Katalog Karya</a>
+        <a href="#ruang-baca">Cuplikan & Kutipan</a>
+        <a href="#panduan">Panduan File</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <button class="menu-btn" id="menuToggle" aria-label="Buka menu navigasi">☰</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#filosofi" onclick="closeDrawer()">Filosofi Karya</a>
+      <a href="#katalog" onclick="closeDrawer()">Katalog Karya & Aset</a>
+      <a href="#ruang-baca" onclick="closeDrawer()">Mini E-Book Reader & Kutipan</a>
+      <a href="#panduan" onclick="closeDrawer()">Panduan Ekstrak ZIP & Lisensi</a>
+      <a href="#kontak" onclick="closeDrawer()">Hubungi Ariqua</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-emblem">
+        <span class="letter">A</span>
+        <span class="sub">ARIQUA</span>
+      </div>
+      <h2 class="hero-title">ARIQUA</h2>
+      <p class="hero-subtitle">Penulis Cerita Romantis, Edukasi Digital &amp; Kreator Visual</p>
+      <p class="hero-desc">
+        Ruang karya digital resmi <strong>Ariqua (@ariqua)</strong> — menghadirkan koleksi e-book cerita fiksi romantis yang penuh refleksi hati, panduan edukasi praktis untuk kreator pemula, serta aset desain grafis dan <em>template</em> komik yang dirancang dengan ketulusan dan ketelitian.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Kunjungi Etalase Lynk.id ↗
+        </a>
+        <a href="#katalog" class="btn-secondary">
+          Jelajahi Katalog
+        </a>
+      </div>
+
+      <div class="social-pills">
+        <a href="https://www.tiktok.com/@arif.kebondalem" target="_blank" rel="noopener noreferrer" class="social-pill">
+          TikTok: @arif.kebondalem
+        </a>
+        <a href="https://www.instagram.com/a080_49" target="_blank" rel="noopener noreferrer" class="social-pill">
+          Instagram: @a080_49
+        </a>
+        <a href="https://www.youtube.com/@arifkebondalem-f9n8h" target="_blank" rel="noopener noreferrer" class="social-pill">
+          YouTube: @arifkebondalem-f9n8h
+        </a>
+      </div>
+    </section>
+
+    <!-- Filosofi -->
+    <section id="filosofi">
+      <div class="section-header">
+        <span class="section-kicker">Identitas &amp; Karakter Karya</span>
+        <h2 class="section-title">Tiga Pilar Semangat Ariqua</h2>
+        <p class="section-sub">Setiap tulisan, panduan, dan aset visual diracik dari perpaduan gagasan jernih, kehangatan cerita, serta ketegasan langkah berkarya.</p>
+      </div>
+
+      <div class="philosophy-grid">
+        <div class="philo-card">
+          <span class="philo-tag">Aquarius · Gagasan &amp; Kejernihan</span>
+          <h3>Edukasi &amp; Struktur Praktis</h3>
+          <p>Menyusun materi belajar digital dan perangkat kreator agar mudah dipahami, sistematis, dan langsung bisa dipraktikkan dari ponsel maupun komputer.</p>
+        </div>
+        <div class="philo-card">
+          <span class="philo-tag">Leo · Kehangatan &amp; Ekspresi</span>
+          <h3>Cerita yang Hidup &amp; Berkesan</h3>
+          <p>Menghadirkan kisah romansa reflektif serta karakter komik jenaka yang dekat dengan keseharian pembaca dan penonton media sosial.</p>
+        </div>
+        <div class="philo-card">
+          <span class="philo-tag">Aries · Keberanian &amp; Aksi</span>
+          <h3>Karya Siap Pakai Tanpa Rumit</h3>
+          <p>Membantu kreator pemula segera mulai mempublikasikan konten melalui <em>template</em> visual yang rapi, tajam, dan siap diedit kapan saja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog -->
+    <section id="katalog">
+      <div class="section-header">
+        <span class="section-kicker">Etalase Digital Resmi</span>
+        <h2 class="section-title">Katalog Karya &amp; Produk Digital</h2>
+        <p class="section-sub">Pilih kategori di bawah untuk melihat koleksi e-book fiksi romantis, aset desain grafis komik, maupun rilis edukasi berikutnya.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter kategori produk">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="fiksi">Fiksi</button>
+        <button class="filter-btn" data-filter="desain">Desain Grafis</button>
+        <button class="filter-btn" data-filter="edukasi">Edukasi</button>
+      </div>
+      <p class="catalog-count" id="catalogCount">Menampilkan 7 item karya digital</p>
+
+      <div class="catalog-grid" id="catalogGrid">
+        <!-- Desain Grafis 1: Paket Basic -->
+        <article class="product-card featured" data-category="desain">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-desain">Desain Grafis</span>
+              <span class="format-badge">ZIP · PNG · 4:5 &amp; 9:16</span>
+            </div>
+            <h3 class="product-title">ARIQUA Comic Creator — Paket Basic (Rp19.000)</h3>
+            <p class="product-desc">Template komik PNG karusel &amp; vertikal untuk kreator pemula yang ingin menyusun cerita bergambar dan konten humor lebih cepat.</p>
+            <ul class="feature-list">
+              <li>3 Template Komik Karusel PNG (1080×1350 px: Pembuka, Proses, Punchline)</li>
+              <li>3 Template Komik Vertikal PNG (1080×1920 px: 3 Panel, 6 Panel, Fokus Dialog)</li>
+              <li>2 Contoh Komik Humor Siap Lihat (Uang 50 Ribu &amp; Santai)</li>
+              <li>Dilengkapi file petunjuk penggunaan (PETUNJUK.txt)</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="label">Harga Etalase</span>
+              <span class="price">Rp19.000</span>
+            </div>
+            <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-card">Beli di Lynk.id ↗</a>
+          </div>
+        </article>
+
+        <!-- Desain Grafis 2: Paket Premium -->
+        <article class="product-card featured" data-category="desain">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-desain">Desain Grafis</span>
+              <span class="format-badge">ZIP · PPTX/Canva · PNG · PDF</span>
+            </div>
+            <h3 class="product-title">ARIQUA Comic Creator — Paket Premium (Rp39.000)</h3>
+            <p class="product-desc">Paket kreator lengkap dengan template editable PPTX untuk Canva, 10 balon dialog/SFX transparan, character guide Bimo &amp; kucing tabby, serta panduan PDF.</p>
+            <ul class="feature-list">
+              <li>2 File Template Editable PPTX (Karusel 4:5 &amp; Vertikal 9:16) siap impor ke Canva</li>
+              <li>10 Balon Dialog &amp; Efek Komik PNG Transparan (termasuk balon SFX &amp; reaksi)</li>
+              <li>Character Guide Bimo (hoodie biru) &amp; Kucing Tabby + Logo ARIQUA Transparan</li>
+              <li>Panduan lengkap (Panduan_Premium_ARIQUA.pdf &amp; README)</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="label">Harga Etalase</span>
+              <span class="price">Rp39.000</span>
+            </div>
+            <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-card">Beli di Lynk.id ↗</a>
+          </div>
+        </article>
+
+        <!-- Fiksi 1: Paket Hemat 3 E-Book -->
+        <article class="product-card featured" data-category="fiksi">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-fiksi">Fiksi Romantis</span>
+              <span class="format-badge">Bundling · 110 Halaman</span>
+            </div>
+            <h3 class="product-title">Paket Hemat 3 E-Book Lengkap — Karya Ariqua</h3>
+            <p class="product-desc">Koleksi lengkap tiga kisah romansa menyentuh karya Ariqua dalam satu paket hemat total 110 halaman penuh makna dan refleksi perasaan.</p>
+            <ul class="feature-list">
+              <li>Termasuk 13 Tahun Menanti Cinta, Payung Kuning di Ujung Tiga Belas Tahun &amp; 17 Tahun Menjaga Hati</li>
+              <li>Format baca nyaman di HP, tablet, maupun laptop</li>
+              <li>Akses unduhan langsung melalui etalase resmi Lynk.id</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="label">Harga Bundling</span>
+              <span class="price">Rp45.000</span>
+            </div>
+            <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-card">Beli di Lynk.id ↗</a>
+          </div>
+        </article>
+
+        <!-- Fiksi 2: 13 Tahun Menanti Cinta -->
+        <article class="product-card" data-category="fiksi">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-fiksi">Fiksi Romantis</span>
+              <span class="format-badge">E-Book Digital</span>
+            </div>
+            <h3 class="product-title">E-Book: 13 Tahun Menanti Cinta — Karya Ariqua</h3>
+            <p class="product-desc">Kisah tentang keteguhan hati, jarak waktu tiga belas tahun, dan harapan yang tetap menyala di tengah perubahan musim kehidupan.</p>
+            <ul class="feature-list">
+              <li>Alur emosional dengan kutipan reflektif khas Ariqua</li>
+              <li>Dapat dibaca kapan saja melalui perangkat pribadi</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="label">Harga Satuan</span>
+              <span class="price">Rp19.000</span>
+            </div>
+            <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-card">Beli di Lynk.id ↗</a>
+          </div>
+        </article>
+
+        <!-- Fiksi 3: Payung Kuning di Ujung Tiga Belas Tahun -->
+        <article class="product-card" data-category="fiksi">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-fiksi">Fiksi Romantis</span>
+              <span class="format-badge">E-Book Digital</span>
+            </div>
+            <h3 class="product-title">E-Book: Payung Kuning di Ujung Tiga Belas Tahun</h3>
+            <p class="product-desc">Pertemuan kembali di bawah rintik senja yang menghangatkan kenangan lama tentang kesetiaan dan janji yang tak pernah padam.</p>
+            <ul class="feature-list">
+              <li>Nuansa puitis dan dialog menyentuh</li>
+              <li>Tersedia dalam format digital siap unduh di Lynk.id</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="label">Harga Satuan</span>
+              <span class="price">Rp19.000</span>
+            </div>
+            <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-card">Beli di Lynk.id ↗</a>
+          </div>
+        </article>
+
+        <!-- Fiksi 4: 17 Tahun Menjaga Hati -->
+        <article class="product-card" data-category="fiksi">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-fiksi">Fiksi Romantis</span>
+              <span class="format-badge">E-Book Digital</span>
+            </div>
+            <h3 class="product-title">E-Book: 17 Tahun Menjaga Hati — Karya Ariqua</h3>
+            <p class="product-desc">Perjalanan panjang menjaga ketulusan rasa melintasi tujuh belas tahun penantian, pilihan hidup, dan kedewasaan cinta.</p>
+            <ul class="feature-list">
+              <li>Cerita drama keluarga &amp; romansa mendalam</li>
+              <li>Format digital praktis langsung dari Lynk.id</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="label">Harga Satuan</span>
+              <span class="price">Rp19.000</span>
+            </div>
+            <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-card">Beli di Lynk.id ↗</a>
+          </div>
+        </article>
+
+        <!-- Edukasi: Segera Hadir -->
+        <article class="product-card" data-category="edukasi">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-edukasi">Edukasi Digital</span>
+              <span class="format-badge">Panduan &amp; E-Book</span>
+            </div>
+            <h3 class="product-title">Panduan Praktis Konten &amp; Digital Marketing Pemula</h3>
+            <p class="product-desc">Rangkaian modul ringkas untuk membangun ide konten pendek, merancang visual bercerita, dan mengelola etalase digital dari nol.</p>
+            <ul class="feature-list">
+              <li>Disusun bertahap dengan contoh praktis untuk kreator pemula</li>
+              <li>Rilis berikutnya di etalase resmi Lynk.id Ariqua</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <span class="label">Status Rilis</span>
+              <span class="price soon">Segera Hadir</span>
+            </div>
+            <a href="https://wa.me/6285700023345?text=Halo%20Ariqua,%20saya%20tertarik%20info%20rilis%20panduan%20edukasi%20digital." target="_blank" rel="noopener noreferrer" class="btn-card outline">Tanya Info</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mini E-Book Reader & Quote Generator -->
+    <section id="ruang-baca">
+      <div class="section-header">
+        <span class="section-kicker">Pratinjau Interaktif</span>
+        <h2 class="section-title">Mini E-Book Reader &amp; Kutipan Ariqua</h2>
+        <p class="section-sub">Coba suasana membaca cuplikan cerita dalam mode malam atau mode kertas hangat, serta salin kutipan inspiratif karya Ariqua.</p>
+      </div>
+
+      <div class="interactive-grid">
+        <div class="panel-box">
+          <h3>Mini E-Book Reader</h3>
+          <div class="reader-controls">
+            <button class="mini-btn active" id="btnNight" onclick="setReaderTheme('night')">Mode Malam</button>
+            <button class="mini-btn" id="btnSepia" onclick="setReaderTheme('sepia')">Mode Kertas</button>
+          </div>
+          <div class="reader-screen" id="readerScreen">
+            “Hujan senja itu jatuh pelan di tepi jalan, membawa kembali ingatan tentang payung kuning yang pernah menjadi tempat berteduh dua hati. Tiga belas tahun bukan waktu yang singkat, namun ketulusan selalu tahu jalan pulang.”
+            <br /><br />
+            <small>— Cuplikan <em>Payung Kuning di Ujung Tiga Belas Tahun</em> · <strong>Ariqua</strong></small>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Kartu Kutipan Reflektif</h3>
+          <div class="quote-display" id="quoteDisplay">
+            “Karya yang lahir dari ketulusan akan selalu menemukan pembacanya pada waktu yang paling tepat.” — @ariqua
+          </div>
+          <div class="quote-actions">
+            <button class="mini-btn active" onclick="nextQuote()">Acak Kutipan ↻</button>
+            <button class="mini-btn" id="copyQuoteBtn" onclick="copyQuote()">Salin Kutipan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panduan Ekstrak ZIP & Lisensi -->
+    <section id="panduan">
+      <div class="section-header">
+        <span class="section-kicker">Bantuan Pembeli</span>
+        <h2 class="section-title">Panduan Ekstrak ZIP &amp; Ketentuan Lisensi</h2>
+        <p class="section-sub">Petunjuk singkat membuka paket aset desain grafis dan aturan pemakaian karya digital Ariqua.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Cara Ekstrak File ZIP di HP &amp; Laptop</h3>
+          <ol>
+            <li><strong>Android / iPhone:</strong> Buka aplikasi <em>File Saya / Files</em>, masuk ke folder <strong>Download</strong>, ketuk file <code>.zip</code> yang sudah diunduh, lalu pilih <strong>Ekstrak</strong>.</li>
+            <li><strong>Windows / Mac:</strong> Klik kanan pada file <code>.zip</code>, pilih <strong>Extract All...</strong> (atau klik dua kali di Mac) hingga folder aset dan panduan muncul.</li>
+            <li><strong>Impor ke Canva (Paket Premium):</strong> Buka Canva, pilih <em>Buat Desain → Impor File</em>, lalu unggah <code>Template_Editable_Karusel_4x5.pptx</code> atau <code>Template_Editable_Vertikal_9x16.pptx</code>.</li>
+          </ol>
+        </div>
+
+        <div class="guide-card">
+          <h3>Ketentuan Lisensi Penggunaan</h3>
+          <ul>
+            <li><strong>Diizinkan:</strong> Menggunakan template komik, balon dialog, dan aset PNG untuk membuat konten akhir pribadi maupun komersial di akun TikTok, Instagram, YouTube, atau media sosial milik pembeli.</li>
+            <li><strong>Tidak Diizinkan:</strong> Menjual ulang, menyewakan, membagi gratiskan, atau mendistribusikan ulang file mentah template dan aset PNG sebagai produk mandiri.</li>
+            <li><strong>Produk Digital:</strong> Tidak ada pengiriman barang fisik; pastikan memeriksa hasil edit teks dan elemen sebelum dipublikasikan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+      <div class="contact-banner">
+        <h2>Butuh Bantuan atau Pesanan Khusus?</h2>
+        <p>Hubungi Ariqua langsung melalui WhatsApp untuk pertanyaan seputar file produk, kendala unduhan, atau kerja sama kreatif.</p>
+        <div class="contact-links">
+          <a href="https://wa.me/6285700023345?text=Halo%20Ariqua,%20saya%20ingin%20bertanya%20tentang%20produk%20di%20etalase%20Ariqua." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            WhatsApp: 0857-0002-3345
+          </a>
+          <a href="https://lynk.id/ariqua" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Etalase Lynk.id ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="sig">ARIQUA (@ariqua)</p>
+      <p>Penulis Cerita Romantis, Edukasi Digital &amp; Kreator Visual · Portofolio Resmi</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+    });
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+    }
+
+    // Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.product-card');
+    const catalogCount = document.getElementById('catalogCount');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let visible = 0;
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+            visible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        catalogCount.textContent = `Menampilkan ${visible} item karya digital`;
+      });
+    });
+
+    // Mini Reader Theme
+    function setReaderTheme(mode) {
+      const screen = document.getElementById('readerScreen');
+      const btnNight = document.getElementById('btnNight');
+      const btnSepia = document.getElementById('btnSepia');
+      if (mode === 'sepia') {
+        screen.classList.add('sepia');
+        btnSepia.classList.add('active');
+        btnNight.classList.remove('active');
+      } else {
+        screen.classList.remove('sepia');
+        btnNight.classList.add('active');
+        btnSepia.classList.remove('active');
+      }
+    }
+
+    // Quote Generator
+    const quotes = [
+      '“Karya yang lahir dari ketulusan akan selalu menemukan pembacanya pada waktu yang paling tepat.” — @ariqua',
+      '“Tidak perlu menunggu sempurna untuk mulai berkarya; satu langkah kecil hari ini lebih berharga daripada seribu rencana yang tertunda.” — @ariqua',
+      '“Jarak dan waktu boleh menguji langkah, tetapi hati yang tulus selalu menyimpan jalan pulang.” — @ariqua',
+      '“Cerita sederhana yang jujur sering kali lebih menghangatkan daripada kata-kata megah tanpa rasa.” — @ariqua'
+    ];
+    let currentQuoteIdx = 0;
+
+    function nextQuote() {
+      currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+      document.getElementById('quoteDisplay').textContent = quotes[currentQuoteIdx];
+    }
+
+    function copyQuote() {
+      const text = document.getElementById('quoteDisplay').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyQuoteBtn');
+        btn.textContent = 'Tersalin ✓';
+        setTimeout(() => { btn.textContent = 'Salin Kutipan'; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
